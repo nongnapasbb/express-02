@@ -19,6 +19,12 @@ app.use(express.json());
 
 app.use("/", apiRoutes)
 
+app.use((req, res, next) => {
+  const error = new Error("Not Found");
+  error.status = 404;
+  next(error);
+});
+
 // error handling middleware
 app.use((err, req, res, next) => {
   console.error(err.stack);
