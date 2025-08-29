@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import apiRoutes from "./api/v1/notes.js";  
 
-const app = express();
+const app = express(); 
 
 const corsOptions = {
   origin: [

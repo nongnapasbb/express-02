@@ -18,6 +18,12 @@ router.post("/notes", (req, res, next) => {
   try {
     const { title, content, tags = [] } = req.body;
 
+    if (!title || !content) {
+      const error = new Error("Title and content are required.");
+      error.status = 400;
+      return next(error);
+    }
+
     const newNote = {
       id: String(notes.length + 1),
       title,
@@ -55,7 +61,9 @@ router.delete("/notes/:id", (req, res, next) => {
 
       res.status(200).send(`Note with ID ${noteId} deleted successfully.`);
     } else {
-      res.status(404).send("Note not found.");
+      const error = new Error("Note not found.");
+      error.status = 404;
+      return next(error);
     }
   } catch (err) {
     next(err);
@@ -77,7 +85,9 @@ router.put("/notes/:id", (req, res, next) => {
 
       res.status(200).json(note);
     } else {
-      res.status(404).send("Note not found.");
+      const error = new Error("Note not found.");
+      error.status = 404;
+      return next(error);  
     }
   } catch (err) {
     next(err);
