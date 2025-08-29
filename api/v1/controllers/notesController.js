@@ -63,5 +63,22 @@ export const editNote = async (req, res, next) => {
   }
 }
 
-
 // deleteNote
+export const deleteNote = async (req, res, next) => {
+  const noteId = req.params.id
+  try {
+    const note = await Note.findOne({ _id: noteId})
+    if (!note) {
+      const error = new Error("Note not found!")
+      error.status = 404
+      return next(error)
+    } 
+    await Note.deleteOne({ _id: noteId})
+    res.status(200).json({
+      error: false,
+      message: `Note deleted successfully!`
+    })
+  } catch (err) {
+    next(err)
+  }
+} 

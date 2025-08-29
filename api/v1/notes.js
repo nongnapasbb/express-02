@@ -1,5 +1,5 @@
 import express from "express";
-import { createNote, getNotes, editNote } from "./controllers/notesController.js";
+import { createNote, getNotes, editNote, deleteNote } from "./controllers/notesController.js";
 
 
 const router = express.Router();
@@ -52,7 +52,7 @@ router.get("/notes", getNotes)
 //   }
 // });
 
-// router.delete("/notes/:id", deleteNote)
+router.delete("/notes/:id", deleteNote)
 
 // router.delete("/notes/:id", (req, res, next) => {
 //   try {
