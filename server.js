@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import apiRoutes from "./api/v1/notes.js";  
 
 const app = express();
 
@@ -15,6 +16,8 @@ app.use(cors(corsOptions));
 
 // Middleware to parse JSON bodies
 app.use(express.json());
+
+app.use("/", apiRoutes)
 
 // error handling middleware
 app.use((err, req, res, next) => {
