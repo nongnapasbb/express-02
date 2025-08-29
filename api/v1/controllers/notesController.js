@@ -34,5 +34,34 @@ export const getNotes = async (req, res, next) => {
   }
 }
 
-// deleteNote
 
+// editNote
+export const editNote = async (req, res, next) => {
+  const noteId = req.params.id
+  const { title, content, tags = [] } = req.body;
+  try {
+    const note = await Note.findOne({ _id: noteId})
+    if (!note) {
+      const error = new Error("Note not found!")
+      error.status = 404
+      return next(error)
+    } 
+
+    if (title) note.title = title
+    if (content) note.content = content
+    if (tags) note.tags = tags
+
+    await note.save()
+
+    res.status(200).json({
+      error: false,
+      note,
+      message: `Note updated successfully!`
+    })
+  } catch (err) {
+    next(err)
+  }
+}
+
+
+// deleteNote

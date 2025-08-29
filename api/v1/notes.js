@@ -1,5 +1,5 @@
 import express from "express";
-import { createNote, getNotes } from "./controllers/notesController.js";
+import { createNote, getNotes, editNote } from "./controllers/notesController.js";
 
 
 const router = express.Router();
@@ -74,7 +74,7 @@ router.get("/notes", getNotes)
 //   }
 // });
 
-// router.put("/notes/:id", editNote)
+router.put("/notes/:id", editNote)
 
 // router.put("/notes/:id", (req, res, next) => {
 //   try {
