@@ -111,4 +111,17 @@ router.get("/verify", async (req, res, next) => {
   }
 });
 
+// Logout a user
+router.post("/logout", (req, res) => {
+  res.clearCookie("accessToken", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "Strict",
+  });
+
+  res.status(200).json({
+    message: "Log out successfully 👋🏻",
+  });
+});
+
 export default router;
